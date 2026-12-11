@@ -120,21 +120,20 @@ body {
   pointer-events: none;
 }
 .touch-btn {
-  pointer-events: auto; width: 130px; height: 130px; border-radius: 50%;
-  background: rgba(255,255,255,0.35); border: 4px solid rgba(43,33,23,0.75);
-  color: #2b2117; font-weight: bold; font-size: 17px;
-  display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(2px);
+  pointer-events: auto; width: 118px; height: 155px; /* proporzioni dell'arte 320x420 */
+  background: center bottom / contain no-repeat;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .05s, filter .05s;
 }
-.touch-btn.pressed { background: rgba(255, 220, 100, 0.65); }
-#touchBrake { align-self: flex-end; }
-#touchGas { align-self: flex-end; }
+.touch-btn.pressed { transform: translateY(6px) scale(0.96); filter: brightness(0.82); }
+#touchBrake { background-image: url(../assets/pedal_brake.png); align-self: flex-end; }
+#touchGas { background-image: url(../assets/pedal_gas.png); align-self: flex-end; }
 
 /* su schermi piccoli riduci un po' tutto */
 @media (max-height: 560px) {
   .pill { font-size: 16px; padding: 3px 10px; }
   .icon-btn { width: 36px; height: 36px; font-size: 16px; }
-  .touch-btn { width: 104px; height: 104px; font-size: 15px; border-width: 3px; }
+  .touch-btn { width: 92px; height: 121px; }
   #touchControls { padding: 0 12px 14px; }
   /* menu principale compatto (smartphone in landscape) */
   .menu-card { padding: 14px 22px; border-radius: 20px; }
