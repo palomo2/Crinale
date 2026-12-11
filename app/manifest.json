@@ -5,7 +5,7 @@
   "description": "Hill climb 2D cartoon: berlina o moto, fisica arcade, record e comandi touch.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "landscape",
   "lang": "it",
   "dir": "ltr",
