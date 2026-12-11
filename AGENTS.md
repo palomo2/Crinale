@@ -13,7 +13,8 @@ Pipeline arte/veicoli (procedura completa): `docs/nuovo-veicolo.md`.
 
 ## Layout
 
-- `app/` — **il gioco** (web root): `index.html`, `css/`, `js/`, `assets/` (solo PNG).
+- `app/` — **il gioco** (web root): `index.html`, `manifest.json` + `sw.js`
+  (PWA installabile e giocabile offline), `css/`, `js/`, `assets/` (solo PNG).
   È autoconsistente: pubblicare online = caricarne il contenuto, niente altro.
 - `tools/` — script Python per generare gli asset. `tools/assets_raw/` (~106 MB)
   contiene le sorgenti ed è **versionato di proposito**.
@@ -31,6 +32,10 @@ Pipeline arte/veicoli (procedura completa): `docs/nuovo-veicolo.md`.
   `SPRITES.imgs` senza toccare i contatori). Se un'immagine manca il gioco ripiega
   sul disegno procedurale: non deve mai rompersi.
 - Hook di debug: `window.__CR` = stato di gioco live (in `game.js`).
+- **PWA**: `manifest.json` (nome, icone, fullscreen) + `sw.js` (shell
+  precaricata, fetch network-first con ripiego sulla cache). Il service worker
+  si registra **solo** su https/localhost (guardia in `index.html`): da
+  `file://` non si installa e non va tentato.
 
 ## Verifica in browser
 

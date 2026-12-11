@@ -5,6 +5,10 @@ Hill Climb Racing, ma scritto da zero in **HTML5 canvas + JavaScript puro**:
 niente build, niente bundler, niente server. Bastano un browser moderno e un
 doppio click su `app/index.html` (funziona anche da `file://`).
 
+![Menu di Crinale: scelta tra Berlina e Moto](docs/screenshots/menu.jpg)
+
+![In gioco: la Berlina sale una collina, con polvere e HUD](docs/screenshots/gioco.jpg)
+
 ## Caratteristiche
 
 - **Due veicoli giocabili**
@@ -13,8 +17,8 @@ doppio click su `app/index.html` (funziona anche da `file://`).
   - **Moto trial**: sprite "a slice" animate — ruote che girano, forcella
     telescopica che si comprime, forcellone che ruota sul perno, pilota che si
     inclina dietro alla gas e avanti alla frenata.
-- **Fisica arcadesma ma credibile**: chassis rigido + 2 ruote con molle e
-  smorzatori, bumper stop, attrito di Coulomb, transferimento di carico
+- **Fisica da arcade ma credibile**: chassis rigido + 2 ruote con molle e
+  smorzatori, bumper stop, attrito di Coulomb, trasferimento di carico
   (squat/dive), controllo in aria con gas/freno.
 - **Pannello di taratura live** (tasto `T`): molla, smorzamenti, bumper e strap
   modificabili a caldo sul mezzo corrente.
@@ -29,6 +33,8 @@ doppio click su `app/index.html` (funziona anche da `file://`).
   mostrare cuciture.
 - **Incidenti**: testa a terra o mezzo capovolto = fine corsa, con respawn
   immediato.
+- **Installabile come app (PWA)**: servito online, il browser lo installa
+  (manifest + icone) e il service worker lo rende giocabile **offline**.
 
 ## Comandi
 
@@ -46,12 +52,21 @@ Su smartphone: pulsanti a schermo **GAS ▶** / **◀ FRENO**.
 
 ## Come si gioca / si avvia
 
-Apri `app/index.html` con un browser (doppio click basta). Scegli la
-card del veicolo nel menu e vai.
+Apri `app/index.html` con un browser (doppio click basta). Scegli il veicolo
+nel menu e vai.
 
 Per giocare online: pubblica il **contenuto di `app/`** su un hosting
 statico. È autoconsistente (nessun build, nessuna dipendenza, audio incluso
 nei JS): non serve caricare `tools/` o `docs/`.
+
+### Installazione (PWA)
+
+Pubblicato su `https://` (o servito da `localhost`), il gioco è una **PWA
+installabile**: il browser (Chrome, Edge, Safari su iOS…) mostra il comando
+di **installazione** — manifest e icone stanno in `app/manifest.json` — e il
+service worker (`app/sw.js`) mantiene il gioco giocabile **anche offline**.
+Da `file://` invece il gioco funziona pienamente ma non è installabile: il
+service worker, e con esso l'installazione, richiedono un secure context.
 
 ## Struttura del progetto
 
@@ -61,6 +76,8 @@ Crinale/
 ├── AGENTS.md              ← istruzioni per le prossime sessioni di lavoro
 ├── app/                   ← IL GIOCO: aprine index.html (web root per l'hosting)
 │   ├── index.html         menu, HUD, overlay, controlli touch, ordine script
+│   ├── manifest.json      PWA: nome, icone, fullscreen, orientamento
+│   ├── sw.js              service worker: shell precaricata, gioco offline
 │   ├── css/style.css
 │   ├── js/
 │   │   ├── utils.js       matematica e helper (clamp, lerp, roundRect…)
@@ -85,7 +102,8 @@ Crinale/
 │   ├── check_engine_asset.py verifica i data-URI OGG di app/js/engine_loops.js
 │   └── measure_sprite.py  probe di misura coordinate
 └── docs/
-    └── nuovo-veicolo.md   guida: aggiungere/sostituire un veicolo
+    ├── nuovo-veicolo.md   guida: aggiungere/sostituire un veicolo
+    └── screenshots/       screenshot usati in questo README
 ```
 
 I tool si eseguono **da qualsiasi cartella**: i percorsi sono ancorati a
@@ -101,7 +119,7 @@ I tool si eseguono **da qualsiasi cartella**: i percorsi sono ancorati a
   usa anche ffmpeg (risolto da `FFMPEG_PATH` o dal PATH).
 - **Aggiungere un veicolo**: seguir `docs/nuovo-veicolo.md` — dalla
   generazione dell'arte (fondo magenta, vista laterale, canvas condiviso) al
-  taglio in slice, all'integrazione in `vehicles.js`, alla card in menu.
+  taglio in slice, all'integrazione in `vehicles.js`, alla scheda in menu.
 
 ## Nota tecnica
 
@@ -121,4 +139,5 @@ uno tocca sempre il suo stesso bordo rifless — per eliminare cuciture
 verticali: non va reintrodotto il crossfade del bordo nel tool.
 
 ## Licenza
-Tutti i diritti sono riservati
+
+Tutti i diritti sono riservati.

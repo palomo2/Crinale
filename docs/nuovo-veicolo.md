@@ -60,7 +60,7 @@ Passi interni (in ordine, non toccarli alla leggera):
 2. `drop_enclosed` — rimuove anche i componenti di fondo **chiusi** dentro il
    telaio (finestre tra tubi);
 3. `despill` soglia 25 — pulisce il magenta sporco sui bordi;
-4. auto-rilevamento ruote sul composito (centro + Raggio) → per la moto:
+4. auto-rilevamento ruote sul composito (centro + raggio) → per la moto:
    post. (233.7,730) R≈121, ant. (785.7,727) R≈123;
 5. le ruote **non** si tagliano dal composito: si usa lo sprite slegato
    `tools/assets_raw/wheel.png` (stesso fondo magenta), keying+despill, poi misura **diretta
@@ -87,9 +87,9 @@ rider. Per la moto: ax=(509.7,728.5), axleDist=552.1, ring=(725,562),
 crown=(652,432), pivot=(398,686), stivali=(445,700), casco=(480,230).
 
 **Anteprime** in `tools/preview/`: `assembled.png` (pezzi ricuciti nell'ordine di
-disegno + rider + griglia 64 px: verifica che i tagli taccino e che il pilota
-stia in sella), `piece_*.png` (singoli pezzi), `*_game_size.png` (come appaiono
-in gioco). Guarda sempre `assembled.png` prima di integrare.
+disegno + rider + griglia 64 px: verifica che i tagli coincidano e che il
+pilota stia in sella), `piece_*.png` (singoli pezzi), `*_game_size.png` (come
+appaiono in gioco). Guarda sempre `assembled.png` prima di integrare.
 
 **Per un mezzo nuovo**: copia lo script, cambia i tagli (quali cerchi/tubi/segni),
 riesegui, ispeziona `assembled.png`, copia la config stampata in `vehicles.js`.
@@ -101,7 +101,7 @@ riesegui, ispeziona `assembled.png`, copia la config stampata in `vehicles.js`.
 1. **SPEC fisica** (`BIKE_SPEC`): `wheelBase`, `wheelRadius`, molle/smorzatori,
    motore, `chassisPoints` (pancia + **casco crash** sull'arte nuova), ecc.
    La scala dell'arte deriva dalla fisica: `s = wheelBase / axleDist` — scegli
-   `wheelBase` così le ruote mondo combaciano coi pneumatici disegnati
+   `wheelBase` così le ruote nel mondo combaciano coi pneumatici disegnati
    (moto: 105 = 552.1 px d'arte × s, con s = 105/552.1 ≈ 0.190; il `wheelRadius`
    della SPEC deve coincidere col raggio dello pneumatico disegnato: 121×s≈23).
 2. **Config slice** (`BIKE_SLICE`, `RIDER_S`): copia la config stampata dal tool.
@@ -136,7 +136,7 @@ riesegui, ispeziona `assembled.png`, copia la config stampata in `vehicles.js`.
   (deep clone per partita);
   record e HUD sono già per-kind (`G.best.car/bike`).
 
-Le anteprime del menu si ridisegnano a ogni frame da menu: appena gli PNG slice
+Le anteprime del menu si ridisegnano a ogni frame finché il menu è aperto: appena gli PNG slice
 sono pronti, la card passa dal disegno procedurale all'arte vera senza codice
 extra.
 
@@ -147,7 +147,7 @@ extra.
 - [ ] `assembled.png` senza buchi, pilota in sella (mani/stivali a posto);
 - [ ] nessun errore in console con `file://` (gli PNG si caricano in relativo);
 - [ ] moto/auto guidabili: spin ruote, forcella, forcellone, lean visibili;
-- [ ] testa-crash coherent e con l'arte (punto `crash: true` sul casco);
+- [ ] testa-crash coerente con l'arte (punto `crash: true` sul casco);
 - [ ] sprite vecchie rimosse da `SPRITES.load` e da `app/assets/` (e relativi
       riferimenti in `app/js/vehicles.js`), sorgenti nuove tenute in `tools/assets_raw/`;
 - [ ] card in menu + anteprima viva.
