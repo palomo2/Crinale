@@ -1,0 +1,14 @@
+# Bytecode di Python
+__pycache__/
+*.pyc
+
+# Anteprime diagnotiche rigenerate da tools/slice_bike.py a ogni run
+tools/preview/
+
+# Loop motore intermedi (wav/ogg/anteprime): rigenerabili da
+# tools/make_engine_loop.py a partire dagli assets_raw
+tools/audio/
+
+# NB: tools/assets_raw/ È volutamente versionato (~106 MB):
+# è la fonte unica (arte + sample audio) per rigenerare sprite, slice e
+# loop motore. Non rimettere in ignore.
