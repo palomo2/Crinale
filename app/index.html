@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Crinale — Hill Climb 2D</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- ===================== HUD ===================== -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="pill pill-dist"><span class="pill-label">DISTANZA</span><span id="hudDist">0 m</span></div>
+    <div class="pill pill-best"><span class="pill-label">RECORD</span><span id="hudBest">0 m</span></div>
+  </div>
+  <div class="hud-right">
+    <div class="pill pill-speed"><span id="hudSpeed">0</span><span class="pill-unit">km/h</span></div>
+    <div class="hud-btns">
+      <button id="btnMute" class="icon-btn" title="Audio (M)">🔊</button>
+      <button id="btnTune" class="icon-btn" title="Taratura sospensioni (T)">🔧</button>
+      <button id="btnRestart" class="icon-btn" title="Riprova (R)">⟳</button>
+      <button id="btnMenu" class="icon-btn" title="Menu (Esc)">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MENU ===================== -->
+<div id="menu" class="overlay">
+  <div class="menu-card">
+    <h1 class="title">CRINALE</h1>
+    <p class="subtitle">hill climb 2D &mdash; berlina o moto: scegli il tuo mezzo</p>
+    <div class="vehicle-cards">
+      <button class="vehicle-card" id="cardCar">
+        <canvas id="previewCar" width="220" height="120"></canvas>
+        <span class="card-name">Berlina</span>
+        <span class="card-desc">Stabile, fedele, godibile</span>
+      </button>
+      <button class="vehicle-card" id="cardBike">
+        <canvas id="previewBike" width="220" height="120"></canvas>
+        <span class="card-name">Moto</span>
+        <span class="card-desc">Estrema, scattante, adrenalinica</span>
+      </button>
+    </div>
+    <div class="controls-hint">
+      <div><b>→ / D</b> gas &nbsp;&nbsp; <b>← / A</b> freno &amp; retromarcia</div>
+      <div>In aria: <b>gas</b> inclina indietro, <b>freno</b> inclina avanti</div>
+      <div>Su smartphone: pulsanti a schermo <b>GAS ▶</b> / <b>◀ FRENO</b></div>
+      <div><b>R</b> riprova &nbsp; <b>P</b> pausa &nbsp; <b>M</b> audio &nbsp; <b>T</b> taratura</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WRECKED ===================== -->
+<div id="wreck" class="overlay hidden">
+  <div class="wreck-card">
+    <div class="wreck-emoji">💥</div>
+    <h2 id="wreckTitle">Testa toccata!</h2>
+    <p id="wreckInfo">Sei arrivato a 0 m</p>
+    <button id="btnRespawn" class="big-btn">Riprova <span class="key-hint">(R)</span></button>
+  </div>
+</div>
+
+<!-- ===================== PAUSA ===================== -->
+<div id="pause" class="overlay hidden">
+  <div class="wreck-card">
+    <h2>⏸ Pausa</h2>
+    <button id="btnResume" class="big-btn">Riprendi <span class="key-hint">(P)</span></button>
+  </div>
+</div>
+
+<!-- ===================== PANNELLO TARATURA ===================== -->
+<div id="tunePanel" class="hidden">
+  <div class="tune-head">
+    <b>🔧 Taratura sospensioni</b>
+    <button id="btnTuneReset" class="mini-btn">Reset</button>
+    <button id="btnTuneClose" class="mini-btn">✕</button>
+  </div>
+  <div id="tuneSliders"></div>
+  <p class="tune-note">Modifiche live sul mezzo corrente. Premi <b>T</b> per chiudere.</p>
+</div>
+
+<!-- ===================== CONTROLLI TOUCH ===================== -->
+<div id="touchControls" class="hidden">
+  <div id="touchBrake" class="touch-btn">◀ FRENO</div>
+  <div id="touchGas" class="touch-btn">GAS ▶</div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/engine_loops.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
