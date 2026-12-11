@@ -36,7 +36,7 @@ body {
 /* ============ Overlay generico ============ */
 .overlay {
   position: absolute; inset: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; padding: 12px; overflow: auto; touch-action: pan-y;
   background: rgba(30, 22, 14, 0.45); backdrop-filter: blur(3px);
 }
 .menu-card, .wreck-card {
@@ -45,6 +45,7 @@ body {
   padding: 26px 34px; text-align: center; color: #2b2117;
   box-shadow: 0 10px 0 rgba(43,33,23,0.5), 0 18px 40px rgba(0,0,0,0.35);
   max-width: min(92vw, 640px);
+  margin: auto; /* centrato senza tagliare la cima se più alto del viewport */
 }
 .title {
   font-size: clamp(38px, 7vw, 62px); letter-spacing: 2px; line-height: 1;
@@ -97,6 +98,7 @@ body {
   width: 290px; background: rgba(255, 249, 236, 0.96);
   border: 3px solid #2b2117; border-radius: 18px; padding: 12px 14px;
   box-shadow: 0 6px 0 rgba(43,33,23,0.45); color: #2b2117;
+  max-height: calc(100% - 78px); overflow-y: auto; touch-action: pan-y;
 }
 .tune-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 15px; }
 .tune-head b { flex: 1; }
@@ -134,6 +136,23 @@ body {
   .icon-btn { width: 36px; height: 36px; font-size: 16px; }
   .touch-btn { width: 104px; height: 104px; font-size: 15px; border-width: 3px; }
   #touchControls { padding: 0 12px 14px; }
+  /* menu principale compatto (smartphone in landscape) */
+  .menu-card { padding: 14px 22px; border-radius: 20px; }
+  .title { font-size: 34px; }
+  .subtitle { margin: 2px 0 10px; font-size: 13px; }
+  .vehicle-cards { gap: 10px; }
+  .vehicle-card { width: 200px; padding: 8px 12px 10px; border-radius: 16px; gap: 2px; }
+  .vehicle-card canvas { width: 176px; height: 96px; }
+  .card-name { font-size: 17px; }
+  .card-desc { font-size: 11px; }
+  .controls-hint { margin-top: 10px; font-size: 11px; line-height: 1.5; }
+  .controls-hint b { font-size: 10px; padding: 0 5px; }
+  /* pannello taratura compatto */
+  #tunePanel { top: 56px; width: 250px; padding: 9px 11px; }
+  .tune-head { margin-bottom: 5px; font-size: 14px; }
+  .tune-row { margin-bottom: 4px; }
+  .tune-row label { font-size: 11px; }
+  .tune-note { font-size: 10px; }
 }
 
 /* smartphone in verticale: HUD compatto in larghezza */
