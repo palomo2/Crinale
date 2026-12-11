@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Crinale — Hill Climb 2D",
+  "short_name": "Crinale",
+  "description": "Hill climb 2D cartoon: berlina o moto, fisica arcade, record e comandi touch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "lang": "it",
+  "dir": "ltr",
+  "background_color": "#87ceeb",
+  "theme_color": "#e85621",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

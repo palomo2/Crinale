@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Crinale — Hill Climb 2D</title>
 <link rel="stylesheet" href="css/style.css">
+<!-- PWA: manifest + colori + icone (percorsi relativi: funzionano sia da file:// in app/
+     sia online dove /Crinale/ espone il contenuto di app/) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e85621">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 </head>
 <body>
 
@@ -96,5 +102,16 @@
 <script src="js/sprites.js"></script>
 <script src="js/vehicles.js"></script>
 <script src="js/game.js"></script>
+<!-- Service worker (gioco offline da app installata): si registra SOLO su secure
+     context (https/localhost); da file:// serviceWorker non c'è e non si tenta. -->
+<script>
+if ('serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js')
+      .catch(function (err) { console.warn('SW non registrato:', err); });
+  });
+}
+</script>
 </body>
 </html>
