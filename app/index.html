@@ -51,10 +51,30 @@
       </button>
     </div>
     <div class="controls-hint">
-      <div><b>→ / D</b> gas &nbsp;&nbsp; <b>← / A</b> freno &amp; retromarcia</div>
-      <div>In aria: <b>gas</b> inclina indietro, <b>freno</b> inclina avanti</div>
-      <div>Su smartphone: pulsanti a schermo <b>GAS ▶</b> / <b>◀ FRENO</b></div>
-      <div><b>R</b> riprova &nbsp; <b>P</b> pausa &nbsp; <b>M</b> audio &nbsp; <b>T</b> taratura</div>
+      <div class="hint-kbd">
+        <div><b>→ / D</b> gas &nbsp;&nbsp; <b>← / A</b> freno &amp; retromarcia</div>
+        <div>In aria: <b>gas</b> inclina indietro, <b>freno</b> inclina avanti</div>
+        <div><b>R</b> riprova &nbsp; <b>P</b> pausa &nbsp; <b>M</b> audio &nbsp; <b>T</b> taratura</div>
+      </div>
+      <div class="hint-touch">
+        <div><b>◀ FRENO</b> &nbsp;&nbsp; <b>GAS ▶</b> &nbsp;— pulsanti a schermo</div>
+        <div>In aria: <b>gas</b> inclina indietro, <b>freno</b> inclina avanti</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INSTALLA PWA ===================== -->
+<div id="installCard" class="overlay hidden">
+  <div class="wreck-card install-card">
+    <div class="wreck-emoji">📲</div>
+    <h2>Installare Crinale?</h2>
+    <p id="installText">Gioca offline e a schermo intero, senza browser.</p>
+    <p id="installIos" class="install-ios hidden">Su iPhone/iPad tocca il tasto <b>Condividi</b>
+      (il quadrato con la freccia ↑) e scegli <b>«Aggiungi a Home»</b>.</p>
+    <div class="install-actions">
+      <button id="btnInstallGo" class="big-btn">Installa</button>
+      <button id="btnInstallLater" class="ghost-btn">Continua nel browser</button>
     </div>
   </div>
 </div>
@@ -112,6 +132,58 @@ if ('serviceWorker' in navigator &&
       .catch(function (err) { console.warn('SW non registrato:', err); });
   });
 }
+</script>
+
+<script>
+/* ============ INSTALLAZIONE PWA ============
+   Card "installa l'app" a schermo intero a OGNI nuova sessione (nessuna memoria:
+   se l'utente chiude e riapre, la card ricompare). Solo contesto sicuro e mai
+   da app già installata. Android/Desktop Chrome: prompt nativo via
+   beforeinstallprompt; iOS Safari non lo espone: istruzioni manuali. */
+(function () {
+  var secure = location.protocol === 'https:' ||
+               location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var installed = matchMedia('(display-mode: standalone)').matches ||
+                  navigator.standalone === true;
+  if (!secure || installed) return;
+
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var deferred = null;   // evento beforeinstallprompt salvato
+  var shown = false;     // dentro la stessa sessione la card si mostra una volta
+
+  var card = document.getElementById('installCard');
+  var btnGo = document.getElementById('btnInstallGo');
+  var btnLater = document.getElementById('btnInstallLater');
+
+  function showCard() {
+    if (shown) return;
+    shown = true;
+    if (iOS && !deferred) {          // Safari senza prompt: solo istruzioni
+      btnGo.classList.add('hidden');
+      btnLater.textContent = 'Ho capito';
+    }
+    card.classList.remove('hidden');
+  }
+  function hideCard() { card.classList.add('hidden'); }
+  function scheduleShow() { setTimeout(showCard, 800); }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    scheduleShow();
+  });
+  if (iOS) scheduleShow();
+
+  btnGo.addEventListener('click', function () {
+    if (!deferred) { hideCard(); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; hideCard(); });
+  });
+  btnLater.addEventListener('click', hideCard);
+
+  window.addEventListener('appinstalled', hideCard);
+})();
 </script>
 </body>
 </html>

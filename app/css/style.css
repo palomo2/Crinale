@@ -77,6 +77,12 @@ body {
   background: #2b2117; color: #ffedcc; border-radius: 6px; padding: 1px 7px;
   font-size: 12px;
 }
+/* istruzioni diverse per dispositivo touch / tastiera */
+.hint-touch { display: none; }
+@media (pointer: coarse) {
+  .hint-touch { display: block; }
+  .hint-kbd { display: none; }
+}
 
 /* --- wreck / pausa --- */
 .wreck-emoji { font-size: 54px; }
@@ -91,6 +97,20 @@ body {
 }
 .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #2f6b1d; }
 .key-hint { font-size: 13px; opacity: 0.8; }
+
+/* --- card installazione PWA --- */
+#installCard { z-index: 30; }
+.install-card h2 { font-size: 27px; }
+.install-ios { color: #6d5d47; font-weight: bold; font-size: 14px; }
+.install-actions {
+  display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;
+}
+.ghost-btn {
+  font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  color: #6d5d47; background: transparent; border: 2px solid #8a7a63;
+  border-radius: 14px; padding: 9px 20px;
+}
+.ghost-btn:active { transform: translateY(2px); }
 
 /* ============ Pannello taratura ============ */
 #tunePanel {
@@ -119,6 +139,13 @@ body {
   display: flex; justify-content: space-between; padding: 0 18px 22px;
   pointer-events: none;
 }
+/* pedali più interni SOLO in landscape (in portrait restano sul bordo) */
+@media (orientation: landscape) and (min-height: 561px) {
+  #touchControls { padding: 0 48px 22px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #touchControls { padding: 0 32px 14px; }
+}
 .touch-btn {
   pointer-events: auto; width: 118px; height: 155px; /* proporzioni dell'arte 320x420 */
   background: center bottom / contain no-repeat;
@@ -134,7 +161,6 @@ body {
   .pill { font-size: 16px; padding: 3px 10px; }
   .icon-btn { width: 36px; height: 36px; font-size: 16px; }
   .touch-btn { width: 92px; height: 121px; }
-  #touchControls { padding: 0 12px 14px; }
   /* menu principale compatto (smartphone in landscape) */
   .menu-card { padding: 14px 22px; border-radius: 20px; }
   .title { font-size: 34px; }
