@@ -155,11 +155,13 @@ if ('serviceWorker' in navigator &&
   var card = document.getElementById('installCard');
   var btnGo = document.getElementById('btnInstallGo');
   var btnLater = document.getElementById('btnInstallLater');
+  var iosNote = document.getElementById('installIos');
 
   function showCard() {
     if (shown) return;
     shown = true;
     if (iOS && !deferred) {          // Safari senza prompt: solo istruzioni
+      iosNote.classList.remove('hidden');
       btnGo.classList.add('hidden');
       btnLater.textContent = 'Ho capito';
     }
